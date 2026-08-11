@@ -1,0 +1,439 @@
+/* =========================================
+   TOOLS SECTION
+========================================= */
+
+.tools {
+  position: relative;
+
+  width: 100%;
+
+  overflow: hidden;
+}
+
+
+/* =========================================
+   HEADING
+========================================= */
+
+.tools-heading {
+  margin-bottom: 55px;
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.tools-list-header {
+  display: flex;
+
+  align-items: center;
+
+  margin-bottom: 10px;
+
+  padding-bottom: 12px;
+
+  border-bottom:
+    1px solid
+    rgba(255, 255, 255, 0.08);
+}
+
+
+.tools-list-header span {
+  color: #666;
+
+  font-size: 0.62rem;
+
+  font-weight: 700;
+
+  letter-spacing: 2px;
+}
+
+
+/* =========================================
+   MARQUEE WINDOW
+========================================= */
+
+.tools-marquee {
+  position: relative;
+
+  width: 100%;
+
+  overflow: hidden;
+
+  padding:
+    18px 0 25px;
+
+  /*
+    Soft fade on both sides
+  */
+
+  mask-image:
+    linear-gradient(
+      to right,
+      transparent 0%,
+      black 7%,
+      black 93%,
+      transparent 100%
+    );
+
+  -webkit-mask-image:
+    linear-gradient(
+      to right,
+      transparent 0%,
+      black 7%,
+      black 93%,
+      transparent 100%
+    );
+}
+
+
+/* =========================================
+   MOVING TRACK
+========================================= */
+
+.tools-track {
+  display: flex;
+
+  align-items: center;
+
+  width: max-content;
+
+  gap: 70px;
+
+  /*
+    ONLY RIGHT → LEFT
+  */
+
+  animation:
+    toolsScroll
+    22s
+    linear
+    infinite;
+
+  will-change: transform;
+}
+
+
+/* =========================================
+   TOOL ITEM
+
+   NO BOX
+   NO BORDER
+   NO BACKGROUND
+========================================= */
+
+.tool-item {
+  flex:
+    0 0 auto;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 14px;
+
+  min-width:
+    max-content;
+
+  padding:
+    5px 0;
+
+  background:
+    transparent;
+
+  border:
+    none;
+
+  box-shadow:
+    none;
+}
+
+
+/* =========================================
+   TOOL ICON
+========================================= */
+
+.tool-icon {
+  flex-shrink: 0;
+
+  width: 34px;
+
+  height: 34px;
+
+  transition:
+    transform 0.3s ease;
+}
+
+
+.tool-item:hover .tool-icon {
+  transform:
+    scale(1.15);
+}
+
+
+/* =========================================
+   BRAND COLORS
+========================================= */
+
+
+/* VS CODE */
+
+.tool-icon.vscode {
+  color: #007acc;
+}
+
+
+/* GIT */
+
+.tool-icon.git {
+  color: #f05032;
+}
+
+
+/* GITHUB */
+
+.tool-icon.github {
+  color: #ffffff;
+}
+
+
+/* POSTMAN */
+
+.tool-icon.postman {
+  color: #ff6c37;
+}
+
+
+/* CHROME */
+
+.tool-icon.chrome {
+  color: #4285f4;
+}
+
+
+/* MYSQL */
+
+.tool-icon.mysql {
+  color: #00758f;
+}
+
+
+/* CLAUDE */
+
+.tool-icon.claude {
+  color: #d97757;
+}
+
+
+/* CHATGPT / OPENAI */
+
+.tool-icon.chatgpt {
+  color: #10a37f;
+}
+
+
+/* VERCEL */
+
+.tool-icon.vercel {
+  color: #ffffff;
+}
+
+
+/* =========================================
+   TOOL INFORMATION
+========================================= */
+
+.tool-info {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 3px;
+}
+
+
+.tool-number {
+  display: block;
+
+  color: #555;
+
+  font-size: 0.5rem;
+
+  font-weight: 700;
+
+  line-height: 1;
+
+  letter-spacing: 1.5px;
+}
+
+
+.tool-info h3 {
+  margin: 0;
+
+  color: #e5e5e5;
+
+  font-size: 0.82rem;
+
+  font-weight: 700;
+
+  line-height: 1.2;
+
+  white-space: nowrap;
+}
+
+
+.tool-info p {
+  margin: 0;
+
+  color: #666;
+
+  font-size: 0.55rem;
+
+  line-height: 1.2;
+
+  white-space: nowrap;
+}
+
+
+/* =========================================
+   CONTINUOUS RIGHT → LEFT
+========================================= */
+
+@keyframes toolsScroll {
+
+  from {
+    transform:
+      translateX(0);
+  }
+
+  to {
+    transform:
+      translateX(-50%);
+  }
+
+}
+
+
+/* =========================================
+   PAUSE ON HOVER
+========================================= */
+
+.tools-marquee:hover .tools-track {
+  animation-play-state:
+    paused;
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+
+  .tools-track {
+    gap: 55px;
+
+    animation-duration:
+      19s;
+  }
+
+
+  .tool-icon {
+    width: 30px;
+
+    height: 30px;
+  }
+
+
+  .tool-info h3 {
+    font-size: 0.75rem;
+  }
+
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+  .tools-heading {
+    margin-bottom: 40px;
+  }
+
+
+  .tools-list-header {
+    margin-bottom: 5px;
+  }
+
+
+  .tools-marquee {
+    padding:
+      15px 0 20px;
+
+    mask-image:
+      linear-gradient(
+        to right,
+        transparent,
+        black 5%,
+        black 95%,
+        transparent
+      );
+
+    -webkit-mask-image:
+      linear-gradient(
+        to right,
+        transparent,
+        black 5%,
+        black 95%,
+        transparent
+      );
+  }
+
+
+  .tools-track {
+    gap: 42px;
+
+    animation-duration:
+      15s;
+  }
+
+
+  .tool-icon {
+    width: 26px;
+
+    height: 26px;
+  }
+
+
+  .tool-info h3 {
+    font-size: 0.68rem;
+  }
+
+
+  .tool-info p {
+    font-size: 0.48rem;
+  }
+
+
+  .tool-number {
+    font-size: 0.45rem;
+  }
+
+}
+
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .tools-track {
+    animation:
+      none;
+  }
+
+}

@@ -1,0 +1,83 @@
+css
+.app {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.test-screen {
+  text-align: center;
+  padding: 40px 0;
+}
+
+.test-screen p:first-child {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 4px;
+  margin-bottom: 20px;
+}
+
+.test-screen h1 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(3rem, 8vw, 6rem);
+  line-height: 1;
+  margin-bottom: 25px;
+}
+
+.test-screen h1 span {
+  display: block;
+  background: linear-gradient(
+    90deg,
+    #ffffff,
+    #d4af37,
+    #b30000
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.description {
+  color: #999;
+  font-size: 1.05rem;
+  margin-bottom: 35px;
+}
+
+.test-button {
+  padding: 14px 30px;
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  border-radius: 8px;
+  background: linear-gradient(
+    135deg,
+    #8b0000,
+    #500000
+  );
+  color: white;
+  font-weight: 600;
+  transition: 0.3s ease;
+  box-shadow: 0 10px 30px rgba(139, 0, 0, 0.25);
+}
+
+.test-button:hover {
+  transform: translateY(-3px);
+  border-color: #d4af37;
+  box-shadow:
+    0 15px 35px rgba(139, 0, 0, 0.35),
+    0 0 20px rgba(212, 175, 55, 0.12);
+}
+
+
+.placeholder-section {
+  min-height: 500px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #555;
+  font-size: 1rem;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+}
+
