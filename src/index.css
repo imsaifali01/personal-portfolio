@@ -1,449 +1,115 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap");
-
-/* =========================================
-   ROOT
-========================================= */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap");
 
 :root {
   font-family: "Inter", sans-serif;
-
-  color: #f5f5f5;
-  background: #050505;
-
+  color: #25251f;
+  background: #f5f0e6;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
-
-  --black: #050505;
-  --black-soft: #0b0b0b;
-
-  --red: #8b0000;
-  --red-bright: #b30000;
-
-  --gold: #d4af37;
-  --silver: #c0c0c0;
-
-  --white: #f5f5f5;
-  --muted: #999999;
-
-  --border: rgba(255, 255, 255, 0.1);
+  --sage: #87a96b;
+  --walnut: #5a3e2b;
+  --amber: #d5851f;
+  --ivory: #f5f0e6;
+  --cream: #faf8f2;
+  --ink: #25251f;
+  --muted: #6c6a60;
+  --line: rgba(90, 62, 43, 0.18);
+  --line-strong: rgba(90, 62, 43, 0.34);
+  --shadow: 0 20px 55px rgba(90, 62, 43, 0.1);
+  --radius: 1.25rem;
 }
 
-/* =========================================
-   RESET
-========================================= */
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-/* =========================================
-   HTML
-========================================= */
-
-html {
-  scroll-behavior: smooth;
-}
-
-/* =========================================
-   BODY
-========================================= */
+html { scroll-behavior: smooth; }
 
 body {
   min-width: 320px;
   min-height: 100vh;
-
-  position: relative;
-
-  background: #050505;
-
-  color: var(--white);
-
   overflow-x: hidden;
+  background: var(--ivory);
+  color: var(--ink);
 }
-
-/* =========================================
-   FULL SCREEN BACKGROUND VIDEO
-========================================= */
-
-.background-video {
-  position: fixed;
-
-  inset: 0;
-
-  width: 100%;
-  height: 100%;
-
-  z-index: -10;
-
-  overflow: hidden;
-
-  pointer-events: none;
-}
-
-.background-video video {
-  width: 100%;
-  height: 100%;
-
-  display: block;
-
-  object-fit: cover;
-
-  object-position: center center;
-}
-
-/* =========================================
-   VIDEO DARK OVERLAY
-========================================= */
-
-.background-video-overlay {
-  position: fixed;
-
-  inset: 0;
-
-  z-index: -9;
-
-  background:
-    rgba(0, 0, 0, 0.30);
-
-  pointer-events: none;
-}
-
-/* =========================================
-   EXTRA DARK SIDE VIGNETTE
-========================================= */
 
 body::before {
-  content: "";
-
   position: fixed;
-
   inset: 0;
-
-  z-index: -8;
-
-  background:
-    linear-gradient(
-      90deg,
-      rgba(0, 0, 0, 0.42),
-      rgba(0, 0, 0, 0.08) 50%,
-      rgba(0, 0, 0, 0.42)
-    );
-
-  pointer-events: none;
-}
-
-/* =========================================
-   RED GLOW REMOVED
-========================================= */
-
-body::after {
-  display: none;
-}
-
-/* =========================================
-   ROOT
-========================================= */
-
-#root {
-  position: relative;
-
-  z-index: 1;
-
-  min-height: 100vh;
-}
-
-/* =========================================
-   SUBTLE GOLD AMBIENT GLOW
-========================================= */
-
-#root::before {
+  z-index: -1;
+  background: radial-gradient(circle at 88% 8%, rgba(135, 169, 107, 0.13), transparent 28rem);
   content: "";
-
-  position: fixed;
-
-  z-index: -7;
-
-  right: -18%;
-  bottom: -22%;
-
-  width: 420px;
-  height: 420px;
-
-  border-radius: 50%;
-
-  background:
-    radial-gradient(
-      circle,
-      rgba(212, 175, 55, 0.025),
-      transparent 70%
-    );
-
-  filter: blur(65px);
-
   pointer-events: none;
-
-  animation:
-    goldGlowMove 25s ease-in-out infinite alternate;
 }
 
-/* =========================================
-   GOLD GLOW MOTION
-========================================= */
+#root { min-height: 100vh; }
+a { color: inherit; text-decoration: none; }
+button, input, textarea { font: inherit; }
+button { cursor: pointer; }
+img { display: block; max-width: 100%; }
+section { position: relative; }
 
-@keyframes goldGlowMove {
-  0% {
-    transform:
-      translate3d(0, 0, 0)
-      scale(1);
-  }
+.container { width: min(1160px, calc(100% - 3rem)); margin: 0 auto; }
+.section { padding: 7.5rem 0; }
+.section--tinted { background: rgba(250, 248, 242, 0.7); border-block: 1px solid rgba(90, 62, 43, 0.08); }
 
-  50% {
-    transform:
-      translate3d(-80px, -60px, 0)
-      scale(1.04);
-  }
+.section-heading { max-width: 43rem; margin-bottom: 3.5rem; }
+.section-heading--center { margin-inline: auto; text-align: center; }
 
-  100% {
-    transform:
-      translate3d(-40px, -120px, 0)
-      scale(0.98);
-  }
+.section-kicker, .eyebrow {
+  color: var(--amber);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
 }
 
-/* =========================================
-   TEXT SELECTION
-========================================= */
-
-::selection {
-  background: var(--gold);
-
-  color: #050505;
-}
-
-/* =========================================
-   LINKS
-========================================= */
-
-a {
-  color: inherit;
-
-  text-decoration: none;
-}
-
-/* =========================================
-   FORM ELEMENTS
-========================================= */
-
-button,
-input,
-textarea {
-  font: inherit;
-}
-
-button {
-  cursor: pointer;
-}
-
-/* =========================================
-   IMAGES
-========================================= */
-
-img {
-  max-width: 100%;
-
-  display: block;
-}
-
-/* =========================================
-   SECTIONS
-========================================= */
-
-section {
-  position: relative;
-
-  width: 100%;
-
-  background: transparent;
-}
-
-/* =========================================
-   CONTAINER
-========================================= */
-
-.container {
-  width:
-    min(
-      1180px,
-      calc(100% - 40px)
-    );
-
-  margin: 0 auto;
-}
-
-/* =========================================
-   SECTION
-========================================= */
-
-.section {
-  padding: 110px 0;
-}
-
-/* =========================================
-   SECTION TITLE
-========================================= */
+.section-kicker { display: inline-flex; align-items: center; gap: 0.65rem; margin-bottom: 1rem; }
+.section-kicker::before { width: 2rem; height: 1px; background: currentColor; content: ""; }
 
 .section-title {
-  font-family:
-    "Space Grotesk",
-    sans-serif;
+  color: var(--walnut);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(2.35rem, 5vw, 4.5rem);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
 
-  font-size:
-    clamp(
-      2rem,
-      4vw,
-      3.5rem
-    );
+.section-title em { color: var(--sage); font-style: normal; }
+.section-description { max-width: 38rem; margin-top: 1.25rem; color: var(--muted); font-size: 1.02rem; line-height: 1.8; }
+.section-heading--center .section-description { margin-inline: auto; }
 
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  min-height: 3.15rem;
+  padding: 0.85rem 1.25rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 0.88rem;
   font-weight: 700;
-
-  line-height: 1.1;
-
-  text-align: center;
-
-  margin-bottom: 18px;
+  transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease, color 180ms ease;
 }
 
-/* =========================================
-   TITLE GRADIENT
-========================================= */
+.button:hover { transform: translateY(-2px); }
+.button--primary { background: var(--walnut); color: var(--cream); box-shadow: 0 10px 24px rgba(90, 62, 43, 0.17); }
+.button--primary:hover { background: #422d20; }
+.button--outline { border-color: var(--line-strong); color: var(--walnut); }
+.button--outline:hover { border-color: var(--sage); background: rgba(135, 169, 107, 0.1); }
 
-.section-title span {
-  background:
-    linear-gradient(
-      90deg,
-      var(--white),
-      var(--gold),
-      var(--silver)
-    );
+.card { border: 1px solid var(--line); border-radius: var(--radius); background: rgba(250, 248, 242, 0.78); box-shadow: var(--shadow); }
 
-  -webkit-background-clip: text;
+:focus-visible { outline: 3px solid rgba(213, 133, 31, 0.55); outline-offset: 4px; }
+::selection { background: var(--sage); color: var(--ink); }
 
-  background-clip: text;
-
-  color: transparent;
+@media (max-width: 700px) {
+  .container { width: min(100% - 2rem, 1160px); }
+  .section { padding: 5rem 0; }
+  .section-heading { margin-bottom: 2.5rem; }
 }
-
-/* =========================================
-   SECTION SUBTITLE
-========================================= */
-
-.section-subtitle {
-  max-width: 650px;
-
-  margin:
-    0 auto 55px;
-
-  color: var(--muted);
-
-  text-align: center;
-
-  line-height: 1.8;
-}
-
-/* =========================================
-   GLASS
-========================================= */
-
-.glass {
-  background:
-    rgba(255, 255, 255, 0.035);
-
-  border:
-    1px solid var(--border);
-
-  backdrop-filter:
-    blur(18px);
-
-  -webkit-backdrop-filter:
-    blur(18px);
-}
-
-/* =========================================
-   TEXT COLORS
-========================================= */
-
-.gold-text {
-  color: var(--gold);
-}
-
-.red-text {
-  color: var(--red-bright);
-}
-
-/* =========================================
-   MOBILE
-========================================= */
-
-@media (max-width: 768px) {
-  .container {
-    width:
-      min(
-        calc(100% - 28px),
-        1180px
-      );
-  }
-
-  .section {
-    padding: 80px 0;
-  }
-
-  .background-video video {
-    object-position: center center;
-  }
-
-  .background-video-overlay {
-    background:
-      rgba(0, 0, 0, 0.38);
-  }
-
-  body::before {
-    background:
-      linear-gradient(
-        90deg,
-        rgba(0, 0, 0, 0.48),
-        rgba(0, 0, 0, 0.12) 50%,
-        rgba(0, 0, 0, 0.48)
-      );
-  }
-
-  #root::before {
-    width: 280px;
-    height: 280px;
-
-    opacity: 0.5;
-
-    filter: blur(55px);
-
-    animation-duration: 28s;
-  }
-}
-
-/* =========================================
-   REDUCED MOTION
-========================================= */
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  #root::before {
-    animation: none;
-  }
-
-  .background-video video {
-    animation: none;
-  }
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }

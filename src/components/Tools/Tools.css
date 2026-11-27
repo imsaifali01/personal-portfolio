@@ -1,439 +1,355 @@
-/* =========================================
-   TOOLS SECTION
-========================================= */
-
-.tools {
-  position: relative;
-
-  width: 100%;
-
+.tools-arsenal {
   overflow: hidden;
+  background: var(--ivory);
 }
 
-
-/* =========================================
-   HEADING
-========================================= */
-
-.tools-heading {
-  margin-bottom: 55px;
-}
-
-
-/* =========================================
-   HEADER
-========================================= */
-
-.tools-list-header {
+.tools-arsenal__header {
   display: flex;
-
-  align-items: center;
-
-  margin-bottom: 10px;
-
-  padding-bottom: 12px;
-
-  border-bottom:
-    1px solid
-    rgba(255, 255, 255, 0.08);
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 3rem;
+  padding-bottom: 2.25rem;
+  border-bottom: 1px solid var(--line);
 }
 
+.tools-arsenal__intro {
+  max-width: 47rem;
+}
 
-.tools-list-header span {
-  color: #666;
+.tools-arsenal__label {
+  margin: 0 0 1.15rem;
+  color: var(--amber);
+  font-size: 0.69rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
 
-  font-size: 0.62rem;
+.tools-arsenal__label span {
+  margin: 0 0.35rem;
+  color: var(--sage);
+}
 
+.tools-arsenal__intro h2 {
+  margin: 0;
+  color: var(--walnut);
+  font-family: var(--display);
+  font-size: clamp(3rem, 7vw, 6.25rem);
+  font-weight: 500;
+  letter-spacing: -0.065em;
+  line-height: 0.94;
+}
+
+.tools-arsenal__intro > p:last-child {
+  max-width: 32rem;
+  margin: 1.5rem 0 0;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.tools-arsenal__mark {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.65rem;
+  padding-bottom: 0.2rem;
+  color: var(--walnut);
+  text-align: right;
+}
+
+.tools-arsenal__mark span {
+  color: var(--amber);
+  font-family: var(--display);
+  font-size: clamp(3rem, 5vw, 4.5rem);
+  letter-spacing: -0.08em;
+  line-height: 0.8;
+}
+
+.tools-arsenal__mark small {
+  padding-bottom: 0.1rem;
+  color: var(--muted);
+  font-size: 0.65rem;
   font-weight: 700;
-
-  letter-spacing: 2px;
+  letter-spacing: 0.13em;
+  line-height: 1.4;
+  text-transform: uppercase;
 }
 
+.tools-arsenal__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 3rem;
+}
 
-/* =========================================
-   MARQUEE WINDOW
-========================================= */
-
-.tools-marquee {
+.tools-arsenal__card {
   position: relative;
-
-  width: 100%;
-
-  overflow: hidden;
-
-  padding:
-    18px 0 25px;
-
-  /*
-    Soft fade on both sides
-  */
-
-  mask-image:
-    linear-gradient(
-      to right,
-      transparent 0%,
-      black 7%,
-      black 93%,
-      transparent 100%
-    );
-
-  -webkit-mask-image:
-    linear-gradient(
-      to right,
-      transparent 0%,
-      black 7%,
-      black 93%,
-      transparent 100%
-    );
-}
-
-
-/* =========================================
-   MOVING TRACK
-========================================= */
-
-.tools-track {
   display: flex;
-
-  align-items: center;
-
-  width: max-content;
-
-  gap: 70px;
-
-  /*
-    ONLY RIGHT → LEFT
-  */
-
-  animation:
-    toolsScroll
-    22s
-    linear
-    infinite;
-
+  min-height: 22rem;
+  flex-direction: column;
+  grid-column: span 5;
+  overflow: hidden;
+  padding: clamp(1.5rem, 3vw, 2.4rem);
+  border: 1px solid rgba(90, 62, 43, 0.16);
+  border-radius: var(--radius);
+  background: var(--cream);
+  box-shadow: 0 1.5rem 3rem rgba(90, 62, 43, 0.08);
+  transform-style: preserve-3d;
+  transition: border-color 260ms ease, box-shadow 260ms ease;
   will-change: transform;
 }
 
+.tools-arsenal__card:hover {
+  border-color: rgba(213, 133, 31, 0.54);
+  box-shadow: 0 1.75rem 3.5rem rgba(90, 62, 43, 0.13);
+}
 
-/* =========================================
-   TOOL ITEM
+.tools-arsenal__card::after {
+  position: absolute;
+  top: -3.5rem;
+  right: -3.5rem;
+  width: 9rem;
+  height: 9rem;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  color: rgba(90, 62, 43, 0.16);
+  content: "";
+  pointer-events: none;
+}
 
-   NO BOX
-   NO BORDER
-   NO BACKGROUND
-========================================= */
+.tools-arsenal__card--featured {
+  min-height: 29rem;
+  grid-column: span 7;
+  background: var(--sage);
+}
 
-.tool-item {
-  flex:
-    0 0 auto;
+.tools-arsenal__card--cream {
+  grid-column: span 5;
+  background: var(--cream);
+}
 
+.tools-arsenal__card--ivory {
+  min-height: 18rem;
+  grid-column: span 4;
+  background: var(--ivory);
+}
+
+.tools-arsenal__card--walnut {
+  min-height: 18rem;
+  grid-column: span 8;
+  background: var(--walnut);
+  color: var(--cream);
+}
+
+.tools-arsenal__card--walnut::after {
+  color: rgba(245, 240, 230, 0.22);
+}
+
+.tools-arsenal__watermark {
+  position: absolute;
+  right: 1rem;
+  bottom: -0.8rem;
+  color: currentColor;
+  font-family: var(--display);
+  font-size: clamp(7rem, 15vw, 13rem);
+  font-weight: 500;
+  letter-spacing: -0.12em;
+  line-height: 0.8;
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+.tools-arsenal__card-head {
+  position: relative;
+  z-index: 1;
   display: flex;
-
   align-items: center;
-
-  gap: 14px;
-
-  min-width:
-    max-content;
-
-  padding:
-    5px 0;
-
-  background:
-    transparent;
-
-  border:
-    none;
-
-  box-shadow:
-    none;
+  justify-content: space-between;
+  gap: 1rem;
 }
 
-
-/* =========================================
-   TOOL ICON
-========================================= */
-
-.tool-icon {
-  flex-shrink: 0;
-
-  width: 34px;
-
-  height: 34px;
-
-  transition:
-    transform 0.3s ease;
+.tools-arsenal__number {
+  color: var(--amber);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
 }
 
-
-.tool-item:hover .tool-icon {
-  transform:
-    scale(1.15);
+.tools-arsenal__status {
+  color: currentColor;
+  font-size: 0.63rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  opacity: 0.64;
+  text-transform: uppercase;
 }
 
-
-/* =========================================
-   BRAND COLORS
-========================================= */
-
-
-/* VS CODE */
-
-.tool-icon.vscode {
-  color: #007acc;
+.tools-arsenal__card h3,
+.tools-arsenal__subtitle,
+.tools-arsenal__technologies,
+.tools-arsenal__card-footer {
+  position: relative;
+  z-index: 1;
 }
 
-
-/* GIT */
-
-.tool-icon.git {
-  color: #f05032;
+.tools-arsenal__card h3 {
+  max-width: 28rem;
+  margin: auto 0 0.8rem;
+  color: var(--walnut);
+  font-family: var(--display);
+  font-size: clamp(2rem, 4.3vw, 4.3rem);
+  font-weight: 500;
+  letter-spacing: -0.07em;
+  line-height: 0.96;
 }
 
-
-/* GITHUB */
-
-.tool-icon.github {
-  color: #ffffff;
+.tools-arsenal__card--cream h3,
+.tools-arsenal__card--ivory h3 {
+  font-size: clamp(2rem, 3vw, 3.1rem);
 }
 
-
-/* POSTMAN */
-
-.tool-icon.postman {
-  color: #ff6c37;
+.tools-arsenal__card--walnut h3 {
+  color: var(--cream);
 }
 
-
-/* CHROME */
-
-.tool-icon.chrome {
-  color: #4285f4;
+.tools-arsenal__subtitle {
+  max-width: 32rem;
+  margin: 0;
+  color: rgba(90, 62, 43, 0.72);
+  font-size: 0.92rem;
+  line-height: 1.65;
 }
 
-
-/* MYSQL */
-
-.tool-icon.mysql {
-  color: #00758f;
+.tools-arsenal__card--walnut .tools-arsenal__subtitle {
+  color: rgba(245, 240, 230, 0.72);
 }
 
-
-/* CLAUDE */
-
-.tool-icon.claude {
-  color: #d97757;
-}
-
-
-/* CHATGPT / OPENAI */
-
-.tool-icon.chatgpt {
-  color: #10a37f;
-}
-
-
-/* VERCEL */
-
-.tool-icon.vercel {
-  color: #ffffff;
-}
-
-
-/* =========================================
-   TOOL INFORMATION
-========================================= */
-
-.tool-info {
+.tools-arsenal__technologies {
   display: flex;
-
-  flex-direction: column;
-
-  gap: 3px;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 1.35rem;
 }
 
-
-.tool-number {
-  display: block;
-
-  color: #555;
-
-  font-size: 0.5rem;
-
+.tools-arsenal__technology {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.68rem;
+  border: 1px solid rgba(90, 62, 43, 0.2);
+  border-radius: 999px;
+  background: rgba(245, 240, 230, 0.24);
+  color: var(--walnut);
+  font-size: 0.7rem;
   font-weight: 700;
-
   line-height: 1;
-
-  letter-spacing: 1.5px;
+  transition: background-color 220ms ease, border-color 220ms ease;
 }
 
-
-.tool-info h3 {
-  margin: 0;
-
-  color: #e5e5e5;
-
-  font-size: 0.82rem;
-
-  font-weight: 700;
-
-  line-height: 1.2;
-
-  white-space: nowrap;
+.tools-arsenal__technology:hover {
+  border-color: var(--amber);
+  background: rgba(245, 240, 230, 0.54);
 }
 
-
-.tool-info p {
-  margin: 0;
-
-  color: #666;
-
-  font-size: 0.55rem;
-
-  line-height: 1.2;
-
-  white-space: nowrap;
+.tools-arsenal__technology svg {
+  width: 0.92rem;
+  height: 0.92rem;
+  color: var(--sage);
+  flex: 0 0 auto;
 }
 
-
-/* =========================================
-   CONTINUOUS RIGHT → LEFT
-========================================= */
-
-@keyframes toolsScroll {
-
-  from {
-    transform:
-      translateX(0);
-  }
-
-  to {
-    transform:
-      translateX(-50%);
-  }
-
+.tools-arsenal__card--featured .tools-arsenal__technology {
+  border-color: rgba(245, 240, 230, 0.42);
+  background: rgba(245, 240, 230, 0.15);
 }
 
-
-/* =========================================
-   PAUSE ON HOVER
-========================================= */
-
-.tools-marquee:hover .tools-track {
-  animation-play-state:
-    paused;
+.tools-arsenal__card--featured .tools-arsenal__technology svg {
+  color: var(--walnut);
 }
 
+.tools-arsenal__card--walnut .tools-arsenal__technology {
+  border-color: rgba(245, 240, 230, 0.24);
+  background: rgba(245, 240, 230, 0.08);
+  color: var(--cream);
+}
 
-/* =========================================
-   TABLET
-========================================= */
+.tools-arsenal__card--walnut .tools-arsenal__technology svg {
+  color: var(--amber);
+}
+
+.tools-arsenal__card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 1.7rem;
+  border-top: 1px solid rgba(90, 62, 43, 0.18);
+  color: rgba(90, 62, 43, 0.7);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
 
 @media (max-width: 900px) {
-
-  .tools-track {
-    gap: 55px;
-
-    animation-duration:
-      19s;
+  .tools-arsenal__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-
-  .tool-icon {
-    width: 30px;
-
-    height: 30px;
+  .tools-arsenal__card,
+  .tools-arsenal__card--featured,
+  .tools-arsenal__card--cream,
+  .tools-arsenal__card--ivory,
+  .tools-arsenal__card--walnut {
+    min-height: 21rem;
+    grid-column: auto;
   }
 
-
-  .tool-info h3 {
-    font-size: 0.75rem;
+  .tools-arsenal__card--featured,
+  .tools-arsenal__card--walnut {
+    grid-column: span 2;
   }
-
 }
-
-
-/* =========================================
-   MOBILE
-========================================= */
 
 @media (max-width: 600px) {
-
-  .tools-heading {
-    margin-bottom: 40px;
+  .tools-arsenal__header {
+    display: block;
   }
 
-
-  .tools-list-header {
-    margin-bottom: 5px;
+  .tools-arsenal__mark {
+    justify-content: flex-start;
+    margin-top: 2rem;
+    text-align: left;
   }
 
-
-  .tools-marquee {
-    padding:
-      15px 0 20px;
-
-    mask-image:
-      linear-gradient(
-        to right,
-        transparent,
-        black 5%,
-        black 95%,
-        transparent
-      );
-
-    -webkit-mask-image:
-      linear-gradient(
-        to right,
-        transparent,
-        black 5%,
-        black 95%,
-        transparent
-      );
+  .tools-arsenal__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    margin-top: 2rem;
   }
 
-
-  .tools-track {
-    gap: 42px;
-
-    animation-duration:
-      15s;
+  .tools-arsenal__card,
+  .tools-arsenal__card--featured,
+  .tools-arsenal__card--cream,
+  .tools-arsenal__card--ivory,
+  .tools-arsenal__card--walnut {
+    min-height: 20rem;
+    grid-column: auto;
+    padding: 1.4rem;
   }
 
-
-  .tool-icon {
-    width: 26px;
-
-    height: 26px;
+  .tools-arsenal__card--featured {
+    min-height: 25rem;
   }
-
-
-  .tool-info h3 {
-    font-size: 0.68rem;
-  }
-
-
-  .tool-info p {
-    font-size: 0.48rem;
-  }
-
-
-  .tool-number {
-    font-size: 0.45rem;
-  }
-
 }
 
-
-/* =========================================
-   REDUCED MOTION
-========================================= */
-
 @media (prefers-reduced-motion: reduce) {
-
-  .tools-track {
-    animation:
-      none;
+  .tools-arsenal__card,
+  .tools-arsenal__technology {
+    transition: none;
   }
 
+  .tools-arsenal__card:hover {
+    box-shadow: 0 1.5rem 3rem rgba(90, 62, 43, 0.08);
+  }
 }

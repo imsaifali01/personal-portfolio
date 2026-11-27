@@ -10,74 +10,29 @@ import Certifications from "./components/Certifications";
 import Github from "./components/Github";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
+import { MotionConfig } from "framer-motion";
 
 function App() {
   return (
-    <>
-      {/* =========================================
-          BACKGROUND VIDEO
-      ========================================= */}
-
-      <div className="background-video">
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-        >
-          <source
-            src="/videos/portfolio3.mp4"
-            type="video/mp4"
-          />
-
-          Your browser does not support
-          the video tag.
-        </video>
-      </div>
-
-      {/* =========================================
-          VIDEO OVERLAY
-      ========================================= */}
-
-      <div className="background-video-overlay" />
-
-      {/* =========================================
-          NAVBAR
-      ========================================= */}
-
+    <MotionConfig reducedMotion="user">
+      <>
+      <a className="skip-link" href="#main-content">
+        Skip to content
+      </a>
       <Navbar />
-
-      {/* =========================================
-          MAIN PORTFOLIO
-      ========================================= */}
-
-      <main>
-
+      <main id="main-content">
         <Hero />
-
         <About />
-
         <Skills />
-
         <Tools />
-
         <Projects />
-
         <Certifications />
-
         <Github />
-
         <Contact />
-
       </main>
-
-      {/* =========================================
-          FOOTER
-      ========================================= */}
-
       <Footer />
-    </>
+      </>
+    </MotionConfig>
   );
 }
 
